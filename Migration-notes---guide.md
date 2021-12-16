@@ -1,0 +1,11 @@
+# Migration notes
+This migration guide will outline all steps that have been completed to migrate iom-project-archetype between new IOM minor releases. 
+**Important:** The document is not intended to replace the general IOM migration guidelines or release notes. The target audience are users / projects that have used iom-project-archetype to bootstrap their projects and wish to keep that project structure up-to-date with our recommended structure. 
+
+## 1.0.0 to 1.0.1 / IOM 3.6 to 3.7
+See PR #4 https://github.com/intershop/iom-project-archetype/pull/4/files
+### Dependencies
+- wildfly upgrade to 25.0.1.Final
+- there was a package split of resteasy-jaxrs - see https://issues.redhat.com/browse/WFLY-14812
+- upgraded reflections to 0.10.2 (see PR - code changes necessary in example classes)
+- implicit dependency to guava has been removed - side effect of the reflections upgrade (see PR - code changes necessary in example classes)
