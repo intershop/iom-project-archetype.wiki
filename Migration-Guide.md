@@ -1,5 +1,6 @@
 # Migration notes
 This migration guide will outline all steps that have been completed to migrate iom-project-archetype between new IOM minor releases. 
+
 **Important:** The document is not intended to replace the general IOM migration guidelines or release notes. The target audience are users / projects that have used iom-project-archetype to bootstrap their projects and wish to keep that project structure up-to-date with our recommended structure. 
 
 ## 1.0.0 to 1.0.1 / IOM 3.6 to 3.7
