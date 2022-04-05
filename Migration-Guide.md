@@ -6,7 +6,8 @@ This migration guide will outline all steps that have been completed to migrate 
 ## 1.0.1 to 2.0.0 / IOM 3.7 to 4.0
 See PR #5 https://github.com/intershop/iom-project-archetype/pull/5/files
 ### Bugfixes
-A typo in the assembly descriptor prevented images / pdf includes from being included in the assembly / images. Fixed in [commit afbeeb0](https://github.com/intershop/iom-project-archetype/commit/afbeeb09b6dae4442e95bbf5847bd32382a03f78).
+- a typo in the assembly descriptor prevented images / pdf includes from being included in the assembly / images. Fixed in [commit afbeeb0](https://github.com/intershop/iom-project-archetype/commit/afbeeb09b6dae4442e95bbf5847bd32382a03f78)
+- added devenv.user.properties to .gitignore file by default
 ### Dependencies
 - wildfly upgrade to 26.0.1.Final
 - switch from caas2docker to project2docker
