@@ -1,7 +1,23 @@
-# Migration notes
+# Migration / feature notes
 This migration guide will outline all steps that have been completed to migrate iom-project-archetype between new IOM minor releases. 
 
 **Important:** The document is not intended to replace the general IOM migration guidelines or release notes. The target audience are users / projects that have used iom-project-archetype to bootstrap their projects and wish to keep that project structure up-to-date with our recommended structure. 
+
+## 2.0.0 to 2.1.0 / IOM 4.0 to 4.1
+See PR #9 https://github.com/intershop/iom-project-archetype/pull/9/files
+
+### Improvements
+only relevant for the archetype / new projects
+- the "DOT" placeholder parameter has been removed / replaced by a hardcoded parameter
+- added additional default parameter values to make use of "askForDefaultPropertyValues" in the most recent maven archetype plugin
+
+### Bugfixes
+- [project.cluster.properties](https://github.com/intershop/iom-project-archetype/pull/9/files#diff-478dd28a0ce974f25e9f9205e8b7db8ab00cd4ab28ce75d70506b37654de04cf): the default log level of custom loggers has been changed from "ALL" to the configurable envioronment variable $OMS_LOGLEVEL_CUSTOMIZATION, i.e. the log level of the "CUSTOMIZATION" log appender. 
+
+### Dependencies
+- wildfly upgrade to 26.1.0.Final
+- use latest maven-compiler-plugin (due to unexpected / unexplained compilation errors)
+
 
 ## 1.0.1 to 2.0.0 / IOM 3.7 to 4.0
 See PR #5 https://github.com/intershop/iom-project-archetype/pull/5/files
