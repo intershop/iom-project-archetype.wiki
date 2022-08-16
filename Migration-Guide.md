@@ -3,6 +3,22 @@ This migration guide will outline all steps that have been completed to migrate 
 
 **Important:** The document is not intended to replace the general IOM migration guidelines or release notes. The target audience are users / projects that have used iom-project-archetype to bootstrap their projects and wish to keep that project structure up-to-date with our recommended structure. 
 
+## 2.1.0 to 2.2.0 / Support for Testframework and Partner DevOps
+See PR #10 https://github.com/intershop/iom-project-archetype/pull/10/files
+
+### Improvements
+- added support for Testframework:
+  - user-specific configuration file of Testframework was added to .gitignore
+  - added dependencies for Testframework
+  - added integration tests to Maven *verify* goal
+- added support for Azure Partner DevOps Environment:
+  - added azure-pipelines.yml for CI automation
+  - renamed maven repository to *iom-maven-artifacts* to match the standard naming in Azure Partner DevOps Environment
+  - renamed Intershop Docker Repository to *docker.tools.intershop.com/iom/intershophub/* to match the standard naming in Azure Partner DevOps environment
+- adapted to changes of IOM
+  - removed obsolete properties *is.oms.mail.internal.\** from cluster.properties
+  - updated platform version to 4.1.3
+
 ## 2.0.0 to 2.1.0 / IOM 4.0 to 4.1
 See PR #9 https://github.com/intershop/iom-project-archetype/pull/9/files
 
