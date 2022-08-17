@@ -15,6 +15,7 @@ See PR #10 https://github.com/intershop/iom-project-archetype/pull/10/files
   - added azure-pipelines.yml for CI automation
   - renamed maven repository to *iom-maven-artifacts* to match the standard naming in Azure Partner DevOps Environment
   - renamed Intershop Docker Repository to *docker.tools.intershop.com/iom/intershophub/* to match the standard naming in Azure Partner DevOps environment
+  - adapted CI pipeline to match the changed repositories
 - adapted to changes of IOM
   - removed obsolete properties *is.oms.mail.internal.\** from cluster.properties
   - updated platform version to 4.1.3
