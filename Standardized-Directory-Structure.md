@@ -155,3 +155,36 @@ There is no support for environment specific mail templates.
 
 When using the [IOM Development Environment (devenv-4-iom)]((https://github.com/intershop/devenv-4-iom), a script is
 provided, which is able to roll out custom mail templates into the development environment. 
+
+# XSL Templates
+
+## Overview
+
+Documents can be customized by projects by adding new XSL templates or by overwriting existing ones.
+
+## Directory Structure
+
+directory structure of mail templates
+
+    src/xsl-templates/
+    ├── configuration/
+    │   └── ...
+    ├── shop_default/
+    │   └── ...
+    ├── utils/
+    │   └── ...
+    └── ...
+
+XSL templates belonging to a project have to be placed into directory xsl-templates within the project sources.
+
+All sub-directories and files located in xsl-templates will be copied to directory $OMS_VAR/xslt of the 
+IOM project-image. Therefore, you have to use the directory structure as used in $OMS_VAR/xslt too. 
+For more information see [Reference - IOM Customer E-mails 3.0](https://intershop.atlassian.net/wiki/spaces/ENFDEVDOC/pages/1839341012/Overview+-+IOM+Document+Creation).
+
+There is no support for environment-specific xsl templates.
+
+## Development Scope
+
+When using [IOM Development Environment (devenv-4-iom)](https://github.com/intershop/devenv-4-iom/tree/main), a 
+script is provided, which rolls out custom XSL templates into a running IOM Development system.
+
