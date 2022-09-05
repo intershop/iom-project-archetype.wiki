@@ -25,7 +25,7 @@ Table definitions and database functions provided for configuration of IOM can b
 core IOM Versions. The project-specific SQL scripts may rely on these APIs and must therefore be kept up to date during IOM
 version upgrades.
 
-### Project-Specific SQL Scripts
+**Project-Specific SQL Scripts**
 
 Database initialization and configuration of project-specific customizations must be implemented with a set of SQL scripts
 organized in a given directory structure (see below). These scripts will always be performed after the scripts of the IOM
@@ -67,12 +67,12 @@ The sql-config directory is split into three main sub-directories.
             │    └── ...
             └── ...
 
-dbinit
+**dbinit**
 
 * SQL scripts to create database objects required by project-specific customizations
 * SQL scripts to fill tables with initial data
 
-dbmigrate
+**dbmigrate**
 
 * SQL scripts to modify project-specific database objects
 * SQL scripts to modify or delete some project data (except configurations)
@@ -80,7 +80,7 @@ dbmigrate
 > **Note:** The two folders *dbinit* and *dbmigrate* are meant to organize the scripts according to their
   content. Always both of them will be executed, so you could decide to use only one of them.
 
-config
+**config**
 
 * SQL scripts to fill project-specific tables created before
 * SQL scripts to fill standard (core) tables with the project business configuration
@@ -89,7 +89,7 @@ config
   sub-directories are executed only when the environment setting of the current installation matches the
   directory name found in the env sub-directory.
 
-### Order of Execution
+**Order of Execution**
 
 The content of *dbinit*, *dbmigrate* and *config* are executed one after another, in this order.
 
@@ -97,14 +97,14 @@ All SQL scripts must have a numerical prefix. This prefix defines the order of e
 three main folders starting with the lowest number. Within *config*, only the numerical prefix is used to
 determine the execution order. The location within the sub folders *base* or *env/<env-name>* does not matter.
 
-### Error Handling
+**Error Handling**
 
 Each script will be processed by a separate call to the Postgres SQL client *psql*. In case of an error, the
 container (IOM project-image) will fail and Kubernetes will restart the pod until the init container succeeds
 or the timeout is passed. Only the changes performed by the current script will be rolled back. Modifications
 done by the previous scripts remain.
 
-### Synchronization of Java Enums
+**Synchronization of Java Enums**
 
 Most IOM Java Enums (or IOM Specific "extensible Enum") exist as database tables, too, and many SQL scripts need
 to refer to some of them. There is a process during the application startup that takes care of the synchronization.
@@ -192,7 +192,7 @@ script is provided, which rolls out custom XSL templates into a running IOM Deve
 
 ## Overview
 
-### cluster.properties
+**cluster.properties**
 
 *cluster.properties* contains properties that can be controlled by the IOM project. The complete list of 
 properties can be found in 
@@ -200,7 +200,7 @@ properties can be found in
 
 *cluster.properties* does not support environment specific settings, it can only defined globally within the base settings.
 
-### project.cluster.properties
+**project.cluster.properties**
 
 There are other configurations that are mainly used to control the behavior of the Wildfly application server. 
 These are located in the *system.std.cluster.property* file of the IOM product. The project might bring an according 
@@ -211,7 +211,7 @@ overwrite any property that is defined in *cluster.properties*.
 *project.cluster.properties* does not support environment specific settings, it can only defined globally within the 
 base settings.
 
-### quartz-jobs-custom.xml
+**quartz-jobs-custom.xml**
 
 It is possible to delete standard IOM jobs, overwrite standard IOM jobs and to add custom jobs by defining them in 
 *quartz-jobs-custom.xml*. IOMs standard jobs are defined in *quartz-jobs-cluster.xml*. During runtime of IOM, both 
@@ -266,7 +266,7 @@ is a singleton application running on one IOM application server only. However, 
 itself is rolled out and activated on all IOM application servers. Hence, using the Quartz sub-system 
 does not restrict execution of jobs to a single IOM application server. See [Guide - Intershop Order Management - Technical Overview](https://intershop.atlassian.net/wiki/spaces/ENFDEVDOC/pages/1917323709/Guide+-+Intershop+Order+Management+-+Technical+Overview).
 
-### initSystem.project.cluster.cli
+**initSystem.project.cluster.cli**
 
 Some configuration settings cannot be changed by *project.cluster.properties*, since more sophisticated 
 CLI code is required. In this case, projects can place Wildfly CLI code directly into *initSystem.project.cluster.cli* 
