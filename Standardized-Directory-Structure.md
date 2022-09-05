@@ -311,5 +311,5 @@ Please be aware, that only *quartz-jobs-custom.xml* supports environment specifi
 
 ## Runtime Scope
 
-During runtime, the configuration is selected by the Helm parameter *project.envName*, see [Guide - Operate Intershop Order Management 4.X](https://intershop.atlassian.net/wiki/spaces/ENFDEVDOC/pages/47766833386/Guide+-+Operate+Intershop+Order+Management+4.X).
+During runtime, the configuration is selected by the Helm parameter *project.envName*, see [IOM Helm Charts](https://github.com/intershop/helm-charts/blob/main/charts/iom/README.rst).
 
