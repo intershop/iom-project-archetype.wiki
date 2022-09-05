@@ -472,8 +472,11 @@ TRACE | x  | x  | x  | x  | x  | x  |    |    |    |    |    |  
 
 **src/etc/base/project.cluster.properties**
 
-  /subsystem=logging/logger=com.my_company.iom_customization.pkg1: handlers=[CUSTOMIZATION], use-parent-handlers="false", level="ALL"
-  /subsystem=logging/logger=com.my_company.iom_customization.pkg2: handlers=[CUSTOMIZATION], use-parent-handlers="false", level="WARN"
+    /subsystem=logging/logger=com.my_company.iom_customization.pkg1: handlers=[CUSTOMIZATION], use-parent-handlers="false", level="ALL"
+    /subsystem=logging/logger=com.my_company.iom_customization.pkg2: handlers=[CUSTOMIZATION], use-parent-handlers="false", level="WARN"
+
+> **Attention** Please be aware, that you *cannot* define different log-levels at runtime for the *CUSTOMIZATION* handler! There is only
+  one variable (*log.level.customization*), that defines the log-level to be used!
 
 > **Wildfly Admin Guide** see also: (https://docs.wildfly.org/26/Admin_Guide.html#Logging)
 
