@@ -41,7 +41,7 @@ It's essential that SQL scripts are following these rules:
 * Moreover, the scripts may contain tests to check if a data migration step was already performed in order
   to avoid repeated data updates, which can be time consuming and generate unnecessary table and index bloat.
 
-## sql-config Directory Structure
+## Directory Structure
 
 The sql-config directory is split into three main sub-directories.
 
@@ -104,7 +104,7 @@ container (IOM project-image) will fail and Kubernetes will restart the pod unti
 or the timeout is passed. Only the changes performed by the current script will be rolled back. Modifications
 done by the previous scripts remain.
 
-## Synchronization of Java Enums
+### Synchronization of Java Enums
 
 Most IOM Java Enums (or IOM Specific "extensible Enum") exist as database tables, too, and many SQL scripts need
 to refer to some of them. There is a process during the application startup that takes care of the synchronization.
@@ -164,7 +164,7 @@ Documents can be customized by projects by adding new XSL templates or by overwr
 
 ## Directory Structure
 
-directory structure of mail templates
+**directory structure of xsl templates**
 
     src/xsl-templates/
     ├── configuration/
@@ -187,4 +187,129 @@ There is no support for environment-specific xsl templates.
 
 When using [IOM Development Environment (devenv-4-iom)](https://github.com/intershop/devenv-4-iom/tree/main), a 
 script is provided, which rolls out custom XSL templates into a running IOM Development system.
+
+# Custom Properties
+
+## Overview
+
+### cluster.properties
+
+*cluster.properties* contains properties that can be controlled by the IOM project. The complete list of 
+properties can be found in 
+[Reference - IOM Properties](https://intershop.atlassian.net/wiki/spaces/ENFDEVDOC/pages/1917342159/Reference+-+IOM+Properties). 
+
+*cluster.properties* does not support environment specific settings, it can only defined globally within the base settings.
+
+### project.cluster.properties
+
+There are other configurations that are mainly used to control the behavior of the Wildfly application server. 
+These are located in the *system.std.cluster.property* file of the IOM product. The project might bring an according 
+*project.cluster.property* file, which is applied additionally to the *system.std.cluster.property* file. This enables 
+projects to overwrite settings made in *system.std.cluster.properties* or to add new settings. It is impossible to 
+overwrite any property that is defined in *cluster.properties*.
+
+*project.cluster.properties* does not support environment specific settings, it can only defined globally within the 
+base settings.
+
+### quartz-jobs-custom.xml
+
+It is possible to delete standard IOM jobs, overwrite standard IOM jobs and to add custom jobs by defining them in 
+*quartz-jobs-custom.xml*. IOMs standard jobs are defined in *quartz-jobs-cluster.xml*. During runtime of IOM, both 
+configuration files are loaded, first *quartz-jobs-cluster.xml* and then *quartz-jobs-custom.xml*. This makes it 
+possible to delete and overwrite IOM standard jobs. Furthermore, it allows to define custom jobs as well.
+
+If *quartz-jobs-custom.xml* is defined in base and within an environment, the files are not merged in any way. 
+Only the most specific file will be selected, which is the environment specific version, if the according environment 
+name is requested at runtime.
+
+Use the following template to modify or add job configuration of your project:
+
+**quartz-jobs-custom.xml**
+
+    <?xml version="1.0" encoding="utf-8"?>
+    <job-scheduling-data
+        xmlns="http://www.quartz-scheduler.org/xml/JobSchedulingData"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.quartz-scheduler.org/xml/JobSchedulingData http://www.quartz-scheduler.org/xml/job_scheduling_data_2_0.xsd"
+        version="2.0">
+      <!--
+          All job information are held in RAM only, they are not persisted anywhere.
+          Additionally, this file will never change during runtime, since it is part of the Docker image (product- or project-image).
+          Hence, all pre-processing-commands and processing-directives have very limited impact.
+          When the IOM application server starts, there cannot be any jobs, that could be deleted or overwritten.
+          But, this file is loaded after quartz-jobs-cluster.xml, which defines the standard IOM jobs. This makes it possible to
+          * Delete standard jobs, by using the according pre-processing-command (see http://www.quartz-scheduler.org/xml/job_scheduling_data_2_0.xsd),
+          * Overwrite standard jobs, by redefining them here,
+          * Or simply add own jobs. In this case, it is a good idea, to assign them to group CUSTOM.
+      -->
+      <pre-processing-commands>
+        <!-- clear all jobs and trigger of group CUSTOM -->
+        <delete-jobs-in-group>CUSTOM</delete-jobs-in-group>
+        <delete-triggers-in-group>CUSTOM</delete-triggers-in-group>
+      </pre-processing-commands>
+      <processing-directives>
+        <!-- enable overwriting of existing jobs -->
+        <overwrite-existing-data>true</overwrite-existing-data>
+        <ignore-duplicates>false</ignore-duplicates>
+      </processing-directives>
+      <schedule>
+        <!-- add custom jobs and triggers here -->
+      </schedule>
+    </job-scheduling-data>
+
+*quartz-jobs-custom.xml* supports the template variable *${platform.version}*, which is automatically 
+replaced by the current version of IOM. This mechanism should help you to lower maintenance efforts 
+when referencing resources of the IOM platform.
+
+All the standard Quartz jobs defined by IOM only trigger tasks defined by application *Control*, which 
+is a singleton application running on one IOM application server only. However, the Quartz sub-system 
+itself is rolled out and activated on all IOM application servers. Hence, using the Quartz sub-system 
+does not restrict execution of jobs to a single IOM application server. See [Guide - Intershop Order Management - Technical Overview](https://intershop.atlassian.net/wiki/spaces/ENFDEVDOC/pages/1917323709/Guide+-+Intershop+Order+Management+-+Technical+Overview).
+
+### initSystem.project.cluster.cli
+
+Some configuration settings cannot be changed by *project.cluster.properties*, since more sophisticated 
+CLI code is required. In this case, projects can place Wildfly CLI code directly into *initSystem.project.cluster.cli* 
+file at the custom properties directory structure.
+
+Intershop does not recommend this kind of project customization/configuration, since it will make upgrades much more 
+difficult. You cannot rely on sub-systems, which are bundled with the current version of Wildfly. When upgrading IOM, 
+the Wildfly version might be upgraded as well, and with it the sub-systems bundled with Wildfly might change, too.
+
+For more information, please see https://docs.wildfly.org/26/Admin_Guide.html.
+
+*initSystem.project.cluster.cli* does not support environment specific settings, it can only defined globally within 
+the base settings.
+
+## Directory Structure
+
+The root directory holding custom properties is named *etc*, reflecting the name of the according configuration 
+directory of the IOM product. Within *etc* the well-known directory structure for environment-specific settings 
+is used. Files within the base directory are applied on all installations, whereas files in the *env* directory are 
+applied only if the environment matches.
+
+Please be aware, that only *quartz-jobs-custom.xml* supports environment specific settings!
+
+**directory structure of custom properties**
+
+    src/etc/
+    ├── base/
+    │   ├── cluster.properties
+    │   ├── quartz-jobs-custom.xml
+    │   ├── initSystem.project.cluster.cli
+    │   └── project.cluster.properties
+    └── env/
+        ├── <env-name 1>/
+        │   └── quartz-jobs-custom.xml
+        ├── <env-name 2>/
+        │   └── quartz-jobs-custom.xml
+        └── ...
+
+## Development Scope
+
+[IOM Development Environment (devenv-4-iom)](https://github.com/intershop/devenv-4-iom/tree/main) provides a process for how to execute cli scripts.
+
+## Runtime Scope
+
+During runtime, the configuration is selected by the Helm parameter *project.envName*, see [Guide - Operate Intershop Order Management 4.X](https://intershop.atlassian.net/wiki/spaces/ENFDEVDOC/pages/47766833386/Guide+-+Operate+Intershop+Order+Management+4.X).
 
