@@ -452,7 +452,7 @@ package names with the names used in your project.
 
 **project.cluster.properties**
 
-/subsystem=logging/logger=com.my_company.iom_customization: handlers=[CUSTOMIZATION], use-parent-handlers="false", level="ALL"
+    /subsystem=logging/logger=com.my_company.iom_customization: handlers=[CUSTOMIZATION], use-parent-handlers="false", level="ALL"
 
 **Use Different Log Levels for Different Packages of Customization Artifact**
 
@@ -470,3 +470,9 @@ INFO | x | x | x | x |   |   |   |   |   |   |   |  
 DEBUG | x | x | x | x | x |   |   |   |   |   |   |  
 TRACE | x | x | x | x | x | x |   |   |   |   |   |  
 
+**src/etc/base/project.cluster.properties**
+
+  /subsystem=logging/logger=com.my_company.iom_customization.pkg1: handlers=[CUSTOMIZATION], use-parent-handlers="false", level="ALL"
+  /subsystem=logging/logger=com.my_company.iom_customization.pkg2: handlers=[CUSTOMIZATION], use-parent-handlers="false", level="WARN"
+
+> **Wildfly Admin Guide** Also see: (https://docs.wildfly.org/26/Admin_Guide.html#Logging)
