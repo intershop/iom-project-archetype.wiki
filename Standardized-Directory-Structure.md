@@ -313,3 +313,43 @@ Please be aware, that only *quartz-jobs-custom.xml* supports environment specifi
 
 During runtime, the configuration is selected by the Helm parameter *project.envName*, see [IOM Helm Charts](https://github.com/intershop/helm-charts/blob/main/charts/iom/README.rst).
 
+# Test Data
+
+## Overview
+
+Projects may require test data to be automatically loaded into IOM, e.g. test systems require this behavior. 
+Therefore, it is possible to manage test data in IOM standard projects, too. Test data might be loaded for 
+specific environments (e.g. test systems) only or on systems of any environment. Again, the familiar directory 
+structure is used to distinguish between these options.
+
+## Directory Structure
+
+The root directory holding the test data is named *test-data*. Within *test-data* the well known directory 
+structure for environment-specific settings is used. Files within the base directory are copied on all installations, 
+whereas files in the *env* directory are copied only if the environment matches.
+
+**directory structure of test data**
+
+    src/test-data/
+    ├── base/
+    │   ├── <import file 1>
+    │   └── ...
+    └── env/
+        ├── <env-name 1>/
+        │   ├── <import file 1>
+        │   └── ...
+        ├── <env-name 2>/
+        │    └── ...
+        └── ...
+
+## Development Scope
+
+Test data are loaded into [IOM Development Environment (devenv-4-iom)](https://github.com/intershop/devenv-4-iom/tree/main) 
+if they are part of the custom IOM image and the according config variables are set (*PROJECT_ENV_NAME* has to be set 
+to an environment containing any test-data and *PROJECT_IMPORT_TEST_DATA* has to be set to *true*).
+ 
+## Runtime Scope
+
+During runtime, the environment is selected by the Helm parameter *project.envName*. Additionally *project.importTestData* 
+has to be set to *true*, see [IOM Helm Charts](https://github.com/intershop/helm-charts/blob/main/charts/iom/README.rst).
+
