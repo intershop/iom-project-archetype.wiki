@@ -355,6 +355,8 @@ has to be set to *true*, see [IOM Helm Charts](https://github.com/intershop/helm
 
 # Project-Files
 
+## Overview
+
 Project-files provides a generic directory structure to add files and directories required by projects. The content of 
 project-files will be copied recursively to *$OMS_VAR/project-files*.
 
@@ -389,3 +391,82 @@ on all environments to *$OMS_VAR/project-files*.
 
 Project files are available in [IOM Development Environment (devenv-4-iom)](https://github.com/intershop/devenv-4-iom/tree/main)
 if they are part of the custom IOM image.
+
+# Configuration of Logging
+
+## Overview
+
+The following box shows the default logging configuration of IOM. This configuration helps to understand the main concepts 
+of logging in IOM:
+
+* There are different *console-handlers* logging to *stdout*. All these handlers use a common formatter, named *JSON*. The 
+  main reason for the existence of different log-handlers is the ability to control the log level of each handler separately 
+  by Docker environment variables.
+
+* Each handler is responsible for logging output of different Java packages. Which ones can be seen in the second part of 
+  the configuration, which assigns Java package names to the *log-handlers*.
+
+* The *CONSOLE* handler has no explicit assignments of Java packages. This handler is assigned to root-loggers, which do 
+  not need assignments. Instead, this log-handler handles all unassigned java-packages, too.
+
+* Another handler without package assignments is *CUSTOMIZATION*. In difference to *CONSOLE*, this handler will not log 
+  any messages as long as no Java packages are assigned. The assignment of Java packages has to be done in project 
+  configuration and will be described in more detail below.
+
+**default logging configuration of IOM**
+
+    #-------------------------------------------------------------------------------
+    # configure predifined log-handlers
+    #-------------------------------------------------------------------------------
+    
+    /subsystem=logging/console-handler=CONSOLE:       named-formatter="JSON", level="${env.OMS_LOGLEVEL_CONSOLE}"
+    /subsystem=logging/console-handler=IOM:           named-formatter="JSON", level="${env.OMS_LOGLEVEL_IOM}"
+    /subsystem=logging/console-handler=HIBERNATE:     named-formatter="JSON", level="${env.OMS_LOGLEVEL_HIBERNATE}"
+    /subsystem=logging/console-handler=QUARTZ:        named-formatter="JSON", level="${env.OMS_LOGLEVEL_QUARTZ}"
+    /subsystem=logging/console-handler=CUSTOMIZATION: named-formatter="JSON", level="${env.OMS_LOGLEVEL_CUSTOMIZATION}"
+
+    #-------------------------------------------------------------------------------
+    # assign java-packages to log-handlers
+    #-------------------------------------------------------------------------------
+
+    /subsystem=logging/logger=bakery:                    handlers=[IOM],       use-parent-handlers="false", level="ALL"
+    /subsystem=logging/logger=com.intershop.oms:         handlers=[IOM],       use-parent-handlers="false", level="ALL"
+    /subsystem=logging/logger=com.theberlinbakery:       handlers=[IOM],       use-parent-handlers="false", level="ALL"
+    /subsystem=logging/logger=org.jboss.ejb3.invocation: handlers=[IOM],       use-parent-handlers="false", level="ALL"
+    /subsystem=logging/logger=org.hibernate:             handlers=[HIBERNATE], use-parent-handlers="false", level="ALL"
+    /subsystem=logging/logger=org.quartz:                handlers=[QUARTZ],    use-parent-handlers="false", level="ALL"
+
+## Runtime Scope
+
+**Centralized Controlling of Log Level of Customization Artifact**
+
+The simplest logging configuration for projects can be realized by assigning all Java packages of the customization artifact 
+to the *CUSTOMIZATION* log-handler. When doing so, the log level of the customization artifact can be controlled at runtime, 
+simply by setting the Helm parameter *log.level.customization*.
+
+The assignment of the Java packages belonging to the customization artifact is realized by adding additional entries to 
+*project.cluster.properties*.
+
+The following box shows a configuration example. You can apply this settings to your own project. To do so, replace the Java 
+package names with the names used in your project.
+
+**project.cluster.properties**
+
+/subsystem=logging/logger=com.my_company.iom_customization: handlers=[CUSTOMIZATION], use-parent-handlers="false", level="ALL"
+
+**Use Different Log Levels for Different Packages of Customization Artifact**
+
+If you want to use different log levels for different Java packages of your customization artifact, you have to use 
+different logger configurations for the packages you want to log with different levels. The Helm parameter 
+*log.level.customization* defines the lowest log level to be logged. In combination with the configuration shown below, 
+the logging system will show the following behavior:
+
+log.level.customization | pkg1 FATAL | pkg1 ERROR | pkg1 WARN | pkg1 INFO | pkg1 DEBUG | pkg1 TRACE | pkg2 FATAL | pkg2 ERROR | pkg2 WARN | pkg2 INFO | pkg2 DEBUG | pkg2 TRACE
+-- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | --
+FATAL | x |   |   |   |   |   | x |   |   |   |   |  
+ERROR | x | x |   |   |   |   | x | x |   |   |   |  
+WARN | x | x | x |   |   |   | x | x | x |   |   |  
+INFO | x | x | x | x |   |   |   |   |   |   |   |  
+DEBUG | x | x | x | x | x |   |   |   |   |   |   |  
+TRACE | x | x | x | x | x | x |   |   |   |   |   |  
+
