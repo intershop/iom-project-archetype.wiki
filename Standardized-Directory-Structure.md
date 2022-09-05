@@ -462,17 +462,21 @@ different logger configurations for the packages you want to log with different 
 the logging system will show the following behavior:
 
 log.level.customization | pkg1 FATAL | pkg1 ERROR | pkg1 WARN | pkg1 INFO | pkg1 DEBUG | pkg1 TRACE | pkg2 FATAL | pkg2 ERROR | pkg2 WARN | pkg2 INFO | pkg2 DEBUG | pkg2 TRACE
--- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | --
-FATAL | x |   |   |   |   |   | x |   |   |   |   |  
-ERROR | x | x |   |   |   |   | x | x |   |   |   |  
-WARN | x | x | x |   |   |   | x | x | x |   |   |  
-INFO | x | x | x | x |   |   |   |   |   |   |   |  
-DEBUG | x | x | x | x | x |   |   |   |   |   |   |  
-TRACE | x | x | x | x | x | x |   |   |   |   |   |  
+--    | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | --
+FATAL | x  |    |    |    |    |    | x  |    |    |    |    |  
+ERROR | x  | x  |    |    |    |    | x  | x  |    |    |    |  
+WARN  | x  | x  | x  |    |    |    | x  | x  | x  |    |    |  
+INFO  | x  | x  | x  | x  |    |    |    |    |    |    |    |  
+DEBUG | x  | x  | x  | x  | x  |    |    |    |    |    |    |  
+TRACE | x  | x  | x  | x  | x  | x  |    |    |    |    |    |  
 
 **src/etc/base/project.cluster.properties**
 
   /subsystem=logging/logger=com.my_company.iom_customization.pkg1: handlers=[CUSTOMIZATION], use-parent-handlers="false", level="ALL"
   /subsystem=logging/logger=com.my_company.iom_customization.pkg2: handlers=[CUSTOMIZATION], use-parent-handlers="false", level="WARN"
 
-> **Wildfly Admin Guide** Also see: (https://docs.wildfly.org/26/Admin_Guide.html#Logging)
+> **Wildfly Admin Guide** see also: (https://docs.wildfly.org/26/Admin_Guide.html#Logging)
+
+## Development Scope
+
+When using [IOM Development Environment (devenv-4-iom)](https://github.com/intershop/devenv-4-iom/tree/main), the log-level of the customization can be set by configuration variable *OMS_LOGLEVEL_CUSTOMIZATION*.
