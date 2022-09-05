@@ -4,6 +4,7 @@ IOM projects need to have a standardized project layout in order to be able to e
 a generic way. IOM projects, derived from *IOM Project Archetype*, have to follow the rules, described in this document.
 
 # SQL Configuration
+
 ## Overview
 
 SQL configuration of projects is always a mixture of configuration of IOM standard features and project-specific database
@@ -39,7 +40,7 @@ It's essential that SQL scripts are following these rules:
 * All scripts must be [idempotent](https://en.wikipedia.org/wiki/Idempotence#Computer_science_meaning): The SQL code has
   to produce exactly the same result when running again.
 * Moreover, the scripts may contain tests to check if a data migration step was already performed in order
-  to avoid repeated data updates, which can be time consuming and generate unnecessary table and index bloat.
+  to avoid repeated data updates, which can be time consuming and generate unnecessary table- and index-bloat.
 
 ## Directory Structure
 
@@ -69,25 +70,25 @@ The sql-config directory is split into three main sub-directories.
 
 **dbinit**
 
-* SQL scripts to create database objects required by project-specific customizations
-* SQL scripts to fill tables with initial data
+* SQL scripts to create database objects required by project-specific customizations.
+* SQL scripts to fill tables with initial data.
 
 **dbmigrate**
 
-* SQL scripts to modify project-specific database objects
-* SQL scripts to modify or delete some project data (except configurations)
+* SQL scripts to modify project-specific database objects.
+* SQL scripts to modify or delete some project data (except configurations).
 
 > **Note:** The two folders *dbinit* and *dbmigrate* are meant to organize the scripts according to their
   content. Always both of them will be executed, so you could decide to use only one of them.
 
 **config**
 
-* SQL scripts to fill project-specific tables created before
-* SQL scripts to fill standard (core) tables with the project business configuration
+* SQL scripts to fill project-specific tables created before.
+* SQL scripts to fill standard (core) tables with the project business configuration.
 * Provides support for environment-specific configurations (e.g. production, integration test, development,
-  etc.). Scripts in base sub-directory are always executed, whereas scripts located in one of the env
+  etc.). Scripts in *base* sub-directory are always executed, whereas scripts located in one of the *env*
   sub-directories are executed only when the environment setting of the current installation matches the
-  directory name found in the env sub-directory.
+  directory name found in the *env* sub-directory.
 
 **Order of Execution**
 
@@ -100,7 +101,7 @@ determine the execution order. The location within the sub folders *base* or *en
 **Error Handling**
 
 Each script will be processed by a separate call to the Postgres SQL client *psql*. In case of an error, the
-container (IOM project-image) will fail and Kubernetes will restart the pod until the init container succeeds
+container (IOM project-image) will fail and Kubernetes will restart the pod until the initialization succeeds
 or the timeout is passed. Only the changes performed by the current script will be rolled back. Modifications
 done by the previous scripts remain.
 
@@ -114,22 +115,22 @@ upgrade processes. To solve it, such new Enum values have to be added by script 
 or *dbmigrate* to register them within the database prior to the application start and make them available for
 following SQL scripts.
 
+## Runtime Scope
+
+During runtime, the SQL configuration to be executed is selected by the Helm parameter *project.envName*, see
+[IOM Helm Charts](https://github.com/intershop/helm-charts/tree/main/charts/iom).
+
 ## Development Scope
 
 [IOM Development Environment (devenv-4-iom)](https://github.com/intershop/devenv-4-iom) provides a process which is
 able to execute sql-scripts from a directory matching the structure described above. For testing of single aspects of
 SQL configuration it is also possible to execute single SQL scripts.
 
-## Runtime Scope
-
-During runtime, the SQL configuration to be executed is selected by the Helm parameter *project.envName*, see
-[IOM Helm Charts](https://github.com/intershop/helm-charts/tree/main/charts/iom).
-
 # Mail Templates
 
 ## Overview
 
-Mails can be customized by projects by adding new mail templates, mail images, etc. or by overwriting existing ones.
+Mails can be customized by projects by adding new mail templates or by overwriting existing ones.
 
 ## Directory Structure
 
@@ -175,18 +176,18 @@ Documents can be customized by projects by adding new XSL templates or by overwr
     │   └── ...
     └── ...
 
-XSL templates belonging to a project have to be placed into directory xsl-templates within the project sources.
+XSL templates belonging to a project have to be placed into directory *xsl-templates* within the project sources.
 
-All sub-directories and files located in xsl-templates will be copied to directory $OMS_VAR/xslt of the 
-IOM project-image. Therefore, you have to use the directory structure as used in $OMS_VAR/xslt too. 
-For more information see [Reference - IOM Customer E-mails 3.0](https://intershop.atlassian.net/wiki/spaces/ENFDEVDOC/pages/1839341012/Overview+-+IOM+Document+Creation).
+All sub-directories and files located in *xsl-templates* will be copied to directory *$OMS_VAR/xslt* of the 
+IOM project-image. Therefore, you have to use the directory structure as used in *$OMS_VAR/xslt* too. 
+For more information see [Reference - IOM Customer E-mails](https://support.intershop.com/kb/2Z8778).
 
 There is no support for environment-specific xsl templates.
 
 ## Development Scope
 
-When using [IOM Development Environment (devenv-4-iom)](https://github.com/intershop/devenv-4-iom/tree/main), a 
-script is provided, which rolls out custom XSL templates into a running IOM Development system.
+When using [IOM Development Environment (devenv-4-iom)](https://github.com/intershop/devenv-4-iom), a 
+script is provided, which rolls out custom XSL templates into a running IOM development system.
 
 # Custom Properties
 
@@ -307,7 +308,8 @@ Please be aware, that only *quartz-jobs-custom.xml* supports environment specifi
 
 ## Development Scope
 
-[IOM Development Environment (devenv-4-iom)](https://github.com/intershop/devenv-4-iom/tree/main) provides a process for how to execute cli scripts.
+[IOM Development Environment (devenv-4-iom)](https://github.com/intershop/devenv-4-iom) provides a process for 
+how to execute cli scripts.
 
 ## Runtime Scope
 
@@ -344,7 +346,7 @@ whereas files in the *env* directory are copied only if the environment matches.
 
 ## Development Scope
 
-Test data are loaded into [IOM Development Environment (devenv-4-iom)](https://github.com/intershop/devenv-4-iom/tree/main) 
+Test data are loaded into [IOM Development Environment (devenv-4-iom)](https://github.com/intershop/devenv-4-iom) 
 if they are part of the custom IOM image and the according config variables are set (*PROJECT_ENV_NAME* has to be set 
 to an environment containing any test-data and *PROJECT_IMPORT_TEST_DATA* has to be set to *true*).
  
@@ -389,7 +391,7 @@ on all environments to *$OMS_VAR/project-files*.
 
 ## Development Scope
 
-Project files are available in [IOM Development Environment (devenv-4-iom)](https://github.com/intershop/devenv-4-iom/tree/main)
+Project files are available in [IOM Development Environment (devenv-4-iom)](https://github.com/intershop/devenv-4-iom)
 if they are part of the custom IOM image.
 
 # Configuration of Logging
@@ -475,11 +477,12 @@ TRACE | x  | x  | x  | x  | x  | x  |    |    |    |    |    |  
     /subsystem=logging/logger=com.my_company.iom_customization.pkg1: handlers=[CUSTOMIZATION], use-parent-handlers="false", level="ALL"
     /subsystem=logging/logger=com.my_company.iom_customization.pkg2: handlers=[CUSTOMIZATION], use-parent-handlers="false", level="WARN"
 
-> **Attention** Please be aware, that you *cannot* define different log-levels at runtime for the *CUSTOMIZATION* handler! There is only
+> **Attention!** Please be aware, that you *cannot* define different log-levels at runtime for the *CUSTOMIZATION* handler! There is only
   one variable (*log.level.customization*), that defines the log-level to be used!
 
 > **Wildfly Admin Guide** see also: (https://docs.wildfly.org/26/Admin_Guide.html#Logging)
 
 ## Development Scope
 
-When using [IOM Development Environment (devenv-4-iom)](https://github.com/intershop/devenv-4-iom/tree/main), the log-level of the customization can be set by configuration variable *OMS_LOGLEVEL_CUSTOMIZATION*.
+When using [IOM Development Environment (devenv-4-iom)](https://github.com/intershop/devenv-4-iom), the log-level of the 
+customization can be set by configuration variable *OMS_LOGLEVEL_CUSTOMIZATION*.
