@@ -197,7 +197,8 @@ script is provided, which rolls out custom XSL templates into a running IOM deve
 
 *cluster.properties* contains properties that can be controlled by the IOM project. The complete list of 
 properties can be found in 
-[Reference - IOM Properties](https://intershop.atlassian.net/wiki/spaces/ENFDEVDOC/pages/1917342159/Reference+-+IOM+Properties). 
+[Reference - IOM Properties](https://intershop.atlassian.net/wiki/spaces/ENFDEVDOC/pages/48138321921/Reference+-+IOM+Properties).
+<!-- TODO: replace the Confluence link with the according KB link, once the the page is published -->
 
 *cluster.properties* does not support environment specific settings, it can only defined globally within the base settings.
 
@@ -265,7 +266,7 @@ when referencing resources of the IOM platform.
 All the standard Quartz jobs defined by IOM only trigger tasks defined by application *Control*, which 
 is a singleton application running on one IOM application server only. However, the Quartz sub-system 
 itself is rolled out and activated on all IOM application servers. Hence, using the Quartz sub-system 
-does not restrict execution of jobs to a single IOM application server. See [Guide - Intershop Order Management - Technical Overview](https://intershop.atlassian.net/wiki/spaces/ENFDEVDOC/pages/1917323709/Guide+-+Intershop+Order+Management+-+Technical+Overview).
+does not restrict execution of jobs to a single IOM application server. See [Guide - Intershop Order Management - Technical Overview](https://support.intershop.com/kb/T28376).
 
 **initSystem.project.cluster.cli**
 
