@@ -308,7 +308,7 @@ execution of cli scripts. The environment that should be used by *devenv-4-iom* 
 
 ## Runtime Scope
 
-During runtime, the configuration is selected by the Helm parameter *project.envName*, see [IOM Helm Charts](https://github.com/intershop/helm-charts/blob/main/charts/iom/README.rst).
+During runtime, the configuration is selected by the Helm parameter *project.envName*, see [IOM Helm Charts](https://github.com/intershop/helm-charts/tree/main/charts/iom).
 
 # Test Data
 
@@ -346,16 +346,16 @@ to an environment containing any test-data and *PROJECT_IMPORT_TEST_DATA* has to
 ## Runtime Scope
 
 During runtime, the environment is selected by the Helm parameter *project.envName*. Additionally *project.importTestData* 
-has to be set to *true*, see [IOM Helm Charts](https://github.com/intershop/helm-charts/blob/main/charts/iom/README.rst).
+has to be set to *true*, see [IOM Helm Charts](https://github.com/intershop/helm-charts/tree/main/charts/iom).
 
 # Project-Files
 
 ## Overview
 
 Project-files provides a generic directory structure to add files and directories required by projects. The content of 
-project-files will be copied recursively to *$OMS_VAR/project-files*.
+*project-files* will be copied recursively to *$OMS_VAR/project-files*.
 
-An example for usage of project-files are public keys, required to automate file-transfer to external partners. Public 
+An example for usage of *project-files*https://github.com/intershop/devenv-4-iom/blob/main/doc/04_development_process.md#run-soap-tests are public keys, required to automate file-transfer to external partners. Public 
 key files have to be referenced within the file-system by the SQL-configuration. Since the structure of IOM is not fixed, 
 SQL-configuration have to be able to determine their position within the file system in a flexible way. For example, if 
 the keys are all placed within the sub-directory *public-keys* located in *project-files*, the files will be copied to 
