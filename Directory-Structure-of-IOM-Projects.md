@@ -152,7 +152,7 @@ There is no support for environment specific mail templates.
 
 ## Development Scope
 
-When using the [IOM Development Environment (devenv-4-iom)]((https://github.com/intershop/devenv-4-iom), a script is
+When using the [IOM Development Environment (devenv-4-iom)](https://github.com/intershop/devenv-4-iom), a script is
 provided, which is able to roll out custom mail templates into the development environment. 
 
 # XSL Templates
