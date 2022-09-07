@@ -304,7 +304,7 @@ Please be aware, that only *quartz-jobs-custom.xml* supports environment specifi
 ## Development Scope
 
 [IOM Development Environment (devenv-4-iom)](https://github.com/intershop/devenv-4-iom) provides a process for 
-how to execute cli scripts.
+execution of cli scripts.
 
 ## Runtime Scope
 
