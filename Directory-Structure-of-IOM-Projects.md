@@ -46,8 +46,6 @@ It's essential that SQL scripts are following these rules:
 
 The sql-config directory is split into three main sub-directories.
 
-**directory structure of sql-configuration**
-
     src/sql-config/
     ├── dbinit/
     │   ├── 001_....sql
@@ -136,8 +134,6 @@ Mails can be customized by projects by adding new mail templates or by overwriti
 
 ## Directory Structure
 
-**directory structure of mail templates**
-
     src/mail-templates/
     ├── mails_customers/
     │   └── ...
@@ -166,8 +162,6 @@ provided, which is able to roll out custom mail templates into the development e
 Documents can be customized by projects by adding new XSL templates or by overwriting existing ones.
 
 ## Directory Structure
-
-**directory structure of xsl templates**
 
     src/xsl-templates/
     ├── configuration/
@@ -294,8 +288,6 @@ applied only if the environment matches.
 
 Please be aware, that only *quartz-jobs-custom.xml* supports environment specific settings!
 
-**directory structure of custom properties**
-
     src/etc/
     ├── base/
     │   ├── cluster.properties
@@ -332,8 +324,6 @@ structure is used to distinguish between these options.
 The root directory holding the test data is named *test-data*. Within *test-data* the well known directory 
 structure for environment-specific settings is used. Files within the base directory are copied on all installations, 
 whereas files in the *env* directory are copied only if the environment matches.
-
-**directory structure of test data**
 
     src/test-data/
     ├── base/
@@ -376,8 +366,6 @@ reference to a key-file: *"${is.oms.dir.var}/project-files/public-keys/<file 1>"
 
 Project-files does not support environment-specific differences. The complete directory structure is copied recursively 
 on all environments to *$OMS_VAR/project-files*.
-
-**directory structure of project-files**
 
     src/project-files/
     ├── <custom dir>/
