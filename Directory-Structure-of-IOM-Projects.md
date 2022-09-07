@@ -126,6 +126,8 @@ During runtime, the SQL configuration to be executed is selected by the Helm par
 able to execute sql-scripts from a directory matching the structure described above. For testing of single aspects of
 SQL configuration it is also possible to execute single SQL scripts.
 
+*Devenv-4-iom* provides the configuration variable *PROJECT_ENV_NAME* to define the SQL configuration to be executed.
+
 # Mail Templates
 
 ## Overview
