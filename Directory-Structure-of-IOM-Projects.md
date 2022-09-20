@@ -1,7 +1,7 @@
 # Introduction
 
-IOM projects need to have a standardized project layout in order to be able to extend the standard IOM Docker images in
-a generic way. IOM projects, derived from *IOM Project Archetype*, have to follow the rules, described in this document.
+IOM projects need a standardized project layout to be able to extend the standard IOM Docker images in
+a generic way. IOM projects, derived from *IOM Project Archetype*, follow the rules described in this document.
 
 # SQL Configuration
 
@@ -12,15 +12,15 @@ artifacts.
 
 SQL scripts are used to:
 
-* Create new database objects, including stored procedures,
-* Fill some core tables with required data,
-* Fill business configuration tables with data,
-* Possibly duplicate custom enumeration values definition from Java to the database to handle a chicken-egg problem,
+* Create new database objects including stored procedures.
+* Fill in some core tables with required data.
+* Fill in business configuration tables with data.
+* Possibly duplicate custom enumeration values definition from Java to the database to handle a chicken-egg problem.
 * Modify existing objects and data during version upgrades.
 
 The database objects and data required by the IOM core product and their possible modifications are provided by the standard
 IOM product in the form of an initial dump and SQL scripts. These core SQL scripts are always performed prior to the
-project-specific scripts, during project setup or version upgrades.
+project-specific scripts, during project setup, or version upgrades.
 
 Table definitions and database functions provided for configuration of IOM can be considered as APIs that may change between
 core IOM Versions. The project-specific SQL scripts may rely on these APIs and must therefore be kept up to date during IOM
@@ -35,11 +35,10 @@ core product.
 > **Note:** The project-specific database objects are not created during DB-initialization of the product. These object
   definition will also not be migrated by the IOM standard product. The project has to care for migration by itself.
 
-It's essential that SQL scripts are following these rules:
+It is essential that SQL scripts follow these rules:
 
-* All scripts must be [idempotent](https://en.wikipedia.org/wiki/Idempotence#Computer_science_meaning): The SQL code has
-  to produce exactly the same result when running again.
-* Moreover, the scripts may contain tests to check if a data migration step was already performed in order
+* All scripts must be [idempotent](https://en.wikipedia.org/wiki/Idempotence#Computer_science_meaning): the SQL code must produce exactly the same result when running again.
+* The scripts may contain tests to check if a data migration step has been already performed in order
   to avoid repeated data updates, which can be time consuming and generate unnecessary table- and index-bloat.
 
 ## Directory Structure
@@ -69,7 +68,7 @@ The sql-config directory is split into three main sub-directories.
 **dbinit**
 
 * SQL scripts to create database objects required by project-specific customizations.
-* SQL scripts to fill tables with initial data.
+* SQL scripts to fill in tables with initial data.
 
 **dbmigrate**
 
@@ -77,12 +76,12 @@ The sql-config directory is split into three main sub-directories.
 * SQL scripts to modify or delete some project data (except configurations).
 
 > **Note:** The two folders *dbinit* and *dbmigrate* are meant to organize the scripts according to their
-  content. Always both of them will be executed, so you could decide to use only one of them.
+  content. Both of them will be always executed, so you can decide to use only one of them.
 
 **config**
 
-* SQL scripts to fill project-specific tables created before.
-* SQL scripts to fill standard (core) tables with the project business configuration.
+* SQL scripts to fill in project-specific tables created before.
+* SQL scripts to fill in standard (core) tables with the project business configuration.
 * Provides support for environment-specific configurations (e.g. production, integration test, development,
   etc.). Scripts in *base* sub-directory are always executed, whereas scripts located in one of the *env*
   sub-directories are executed only when the environment setting of the current installation matches the
@@ -90,7 +89,7 @@ The sql-config directory is split into three main sub-directories.
 
 **Order of Execution**
 
-The content of *dbinit*, *dbmigrate* and *config* are executed one after another, in this order.
+The content of *dbinit*, *dbmigrate*, and *config* are executed one after another.
 
 All SQL scripts must have a numerical prefix. This prefix defines the order of execution within one of the
 three main folders starting with the lowest number. Within *config*, only the numerical prefix is used to
@@ -109,7 +108,7 @@ Most IOM Java Enums (or IOM Specific "extensible Enum") exist as database tables
 to refer to some of them. There is a process during the application startup that takes care of the synchronization.
 
 This causes a chicken or the egg dilemma as the SQL scripts must run prior to the application start during setup or
-upgrade processes. To solve it, such new Enum values have to be added by script as well, either in the folder *dbinit*
+upgrade processes. To solve it, such new Enum values have to be added by the script as well, either in the folder *dbinit*
 or *dbmigrate* to register them within the database prior to the application start and make them available for
 following SQL scripts.
 
@@ -130,7 +129,7 @@ SQL configuration it is also possible to execute single SQL scripts.
 
 ## Overview
 
-Mails can be customized by projects by adding new mail templates or by overwriting existing ones.
+Mails can be customized for projects by adding new mail templates or by overwriting existing ones.
 
 ## Directory Structure
 
@@ -140,11 +139,11 @@ Mails can be customized by projects by adding new mail templates or by overwriti
     └── mails_operations/
         └── ...
     
-Mail templates belonging to a project, have to be placed into the directory *src/mail-templates*.
+Mail templates belonging to a project have to be placed into the directory *src/mail-templates*.
 
 All sub-directories and files located in *mail-templates* will be copied to the directory *$OMS_VAR/templates* within the
-IOM project image. Therefore you have to use the directory structure as used in *$OMS_VAR/templates* too. For more
-information see sections *Default E-mail templates and custom templates* in
+IOM project image. Therefore, you have to use the directory structure as used in *$OMS_VAR/templates* too. For more
+information, see sections *Default E-mail templates and custom templates* in
 [Reference - IOM Customer Emails](https://support.intershop.com/kb/2Z8778).
 Also see [Concept - IOM Customer E-Mails](https://support.intershop.com/kb/2X8913).
 
@@ -159,7 +158,7 @@ provided, which is able to roll out custom mail templates into the development e
 
 ## Overview
 
-Documents can be customized by projects by adding new XSL templates or by overwriting existing ones.
+Documents can be customized for projects by adding new XSL templates or by overwriting existing ones.
 
 ## Directory Structure
 
@@ -176,7 +175,7 @@ XSL templates belonging to a project have to be placed into directory *xsl-templ
 
 All sub-directories and files located in *xsl-templates* will be copied to directory *$OMS_VAR/xslt* of the 
 IOM project-image. Therefore, you have to use the directory structure as used in *$OMS_VAR/xslt* too. 
-For more information see [Reference - IOM Customer E-mails](https://support.intershop.com/kb/2Z8778).
+For more information, see [Reference - IOM Customer E-mails](https://support.intershop.com/kb/2Z8778).
 
 There is no support for environment-specific xsl templates.
 
@@ -194,9 +193,9 @@ script is provided, which rolls out custom XSL templates into a running IOM deve
 *cluster.properties* contains properties that can be controlled by the IOM project. The complete list of 
 properties can be found in 
 [Reference - IOM Properties](https://intershop.atlassian.net/wiki/spaces/ENFDEVDOC/pages/48138321921/Reference+-+IOM+Properties).
-<!-- TODO: replace the Confluence link with the according KB link, once the the page is published -->
+<!-- TODO: replace the Confluence link with the according KB link, once the page is published -->
 
-*cluster.properties* does not support environment specific settings, it can only defined globally within the base settings.
+*cluster.properties* does not support environment specific settings, it can only be defined globally within the base settings.
 
 **project.cluster.properties**
 
@@ -206,18 +205,18 @@ These are located in the *system.std.cluster.property* file of the IOM product. 
 projects to overwrite settings made in *system.std.cluster.properties* or to add new settings. It is impossible to 
 overwrite any property that is defined in *cluster.properties*.
 
-*project.cluster.properties* does not support environment specific settings, it can only defined globally within the 
+*project.cluster.properties* does not support environment specific settings, it can only be defined globally within the 
 base settings.
 
 **quartz-jobs-custom.xml**
 
-It is possible to delete standard IOM jobs, overwrite standard IOM jobs and to add custom jobs by defining them in 
+It is possible to delete standard IOM jobs, overwrite standard IOM jobs, and to add custom jobs by defining them in 
 *quartz-jobs-custom.xml*. IOMs standard jobs are defined in *quartz-jobs-cluster.xml*. During runtime of IOM, both 
 configuration files are loaded, first *quartz-jobs-cluster.xml* and then *quartz-jobs-custom.xml*. This makes it 
 possible to delete and overwrite IOM standard jobs. Furthermore, it allows to define custom jobs as well.
 
 If *quartz-jobs-custom.xml* is defined in base and within an environment, the files are not merged in any way. 
-Only the most specific file will be selected, which is the environment specific version, if the according environment 
+Only the most specific file will be selected, which is the environment specific version if the according environment 
 name is requested at runtime.
 
 Use the following template to modify or add job configuration of your project:
@@ -231,14 +230,14 @@ Use the following template to modify or add job configuration of your project:
         xsi:schemaLocation="http://www.quartz-scheduler.org/xml/JobSchedulingData http://www.quartz-scheduler.org/xml/job_scheduling_data_2_0.xsd"
         version="2.0">
       <!--
-          All job information are held in RAM only, they are not persisted anywhere.
+          All job information is held in RAM only, it is not persisted anywhere.
           Additionally, this file will never change during runtime, since it is part of the Docker image (product- or project-image).
           Hence, all pre-processing-commands and processing-directives have very limited impact.
-          When the IOM application server starts, there cannot be any jobs, that could be deleted or overwritten.
-          But, this file is loaded after quartz-jobs-cluster.xml, which defines the standard IOM jobs. This makes it possible to
-          * Delete standard jobs, by using the according pre-processing-command (see http://www.quartz-scheduler.org/xml/job_scheduling_data_2_0.xsd),
-          * Overwrite standard jobs, by redefining them here,
-          * Or simply add own jobs. In this case, it is a good idea, to assign them to group CUSTOM.
+          When the IOM application server starts, there cannot be any jobs that could be deleted or overwritten.
+          But this file is loaded after quartz-jobs-cluster.xml, which defines the standard IOM jobs. This makes it possible to
+          * Delete standard jobs by using the according pre-processing-command (see http://www.quartz-scheduler.org/xml/job_scheduling_data_2_0.xsd).
+          * Overwrite standard jobs by redefining them here.
+          * Simply add own jobs. In this case, it is a good idea to assign them to group CUSTOM.
       -->
       <pre-processing-commands>
         <!-- clear all jobs and trigger of group CUSTOM -->
@@ -267,26 +266,26 @@ does not restrict execution of jobs to a single IOM application server. See [Gui
 **initSystem.project.cluster.cli**
 
 Some configuration settings cannot be changed by *project.cluster.properties*, since more sophisticated 
-CLI code is required. In this case, projects can place Wildfly CLI code directly into *initSystem.project.cluster.cli* 
+CLI code is required. In this case, projects can place Wildfly CLI code directly into the *initSystem.project.cluster.cli* 
 file at the custom properties directory structure.
 
 Intershop does not recommend this kind of project customization/configuration, since it will make upgrades much more 
 difficult. You cannot rely on sub-systems, which are bundled with the current version of Wildfly. When upgrading IOM, 
-the Wildfly version might be upgraded as well, and with it the sub-systems bundled with Wildfly might change, too.
+the Wildfly version might be upgraded as well, and with it the sub-systems bundled with Wildfly might change too.
 
 For more information, please see https://docs.wildfly.org/26/Admin_Guide.html.
 
-*initSystem.project.cluster.cli* does not support environment specific settings, it can only defined globally within 
+*initSystem.project.cluster.cli* does not support environment specific settings, it can only be defined globally within 
 the base settings.
 
 ## Directory Structure
 
-The root directory holding custom properties is named *etc*, reflecting the name of the according configuration 
+The root directory holding custom properties is named *etc* reflecting the name of the according configuration 
 directory of the IOM product. Within *etc* the well-known directory structure for environment-specific settings 
-is used. Files within the base directory are applied on all installations, whereas files in the *env* directory are 
+is used. Files within the base directory are applied to all installations, whereas files in the *env* directory are 
 applied only if the environment matches.
 
-Please be aware, that only *quartz-jobs-custom.xml* supports environment specific settings!
+Please be aware that only *quartz-jobs-custom.xml* supports environment specific settings!
 
     src/etc/
     ├── base/
@@ -308,21 +307,21 @@ execution of cli scripts. The environment that should be used by *devenv-4-iom* 
 
 ## Runtime Scope
 
-During runtime, the configuration is selected by the Helm parameter *project.envName*, see [IOM Helm Charts](https://github.com/intershop/helm-charts/tree/main/charts/iom).
+During runtime the configuration is selected by the Helm parameter *project.envName*, see [IOM Helm Charts](https://github.com/intershop/helm-charts/tree/main/charts/iom).
 
 # Test Data
 
 ## Overview
 
 Projects may require test data to be automatically loaded into IOM, e.g. test systems require this behavior. 
-Therefore, it is possible to manage test data in IOM standard projects, too. Test data might be loaded for 
-specific environments (e.g. test systems) only or on systems of any environment. Again, the familiar directory 
+Therefore, it is possible to manage test data in IOM standard projects too. Test data might be loaded for 
+specific environments (e.g. test systems) only or to systems of any environment. Again, the familiar directory 
 structure is used to distinguish between these options.
 
 ## Directory Structure
 
 The root directory holding the test data is named *test-data*. Within *test-data* the well known directory 
-structure for environment-specific settings is used. Files within the base directory are copied on all installations, 
+structure for environment-specific settings is used. Files within the base directory are copied to all installations, 
 whereas files in the *env* directory are copied only if the environment matches.
 
     src/test-data/
@@ -345,7 +344,7 @@ to an environment containing any test-data and *PROJECT_IMPORT_TEST_DATA* has to
  
 ## Runtime Scope
 
-During runtime, the environment is selected by the Helm parameter *project.envName*. Additionally *project.importTestData* 
+During runtime the environment is selected by the Helm parameter *project.envName*. Additionally *project.importTestData* 
 has to be set to *true*, see [IOM Helm Charts](https://github.com/intershop/helm-charts/tree/main/charts/iom).
 
 # Project-Files
@@ -359,7 +358,7 @@ An example for usage of *project-files*https://github.com/intershop/devenv-4-iom
 key files have to be referenced within the file-system by the SQL-configuration. Since the structure of IOM is not fixed, 
 SQL-configuration have to be able to determine their position within the file system in a flexible way. For example, if 
 the keys are all placed within the sub-directory *public-keys* located in *project-files*, the files will be copied to 
-*$OMS_VAR/project-files/public-keys*. The SQL configuration has to use the according system property to create a valid 
+*$OMS_VAR/project-files/public-keys*. The SQL configuration uses the according system property to create a valid 
 reference to a key-file: *"${is.oms.dir.var}/project-files/public-keys/<file 1>"*.
 
 ## Directory Structure
@@ -392,15 +391,15 @@ if they are part of the custom IOM image.
 The following box shows the default logging configuration of IOM. This configuration helps to understand the main concepts 
 of logging in IOM:
 
-* There are different *console-handlers* logging to *stdout*. All these handlers use a common formatter, named *JSON*. The 
+* There are different *console-handlers* logging to *stdout*. All these handlers use a common formatter named *JSON*. The 
   main reason for the existence of different log-handlers is the ability to control the log level of each handler separately 
   by Docker environment variables.
 
-* Each handler is responsible for logging output of different Java packages. Which ones can be seen in the second part of 
-  the configuration, which assigns Java package names to the *log-handlers*.
+* Each handler is responsible for logging output of different Java packages. They can be seen in the second part of 
+  the configuration, which assigns Java package names to *log-handlers*.
 
 * The *CONSOLE* handler has no explicit assignments of Java packages. This handler is assigned to root-loggers, which do 
-  not need assignments. Instead, this log-handler handles all unassigned java-packages, too.
+  not need assignments. Instead, this log-handler handles all unassigned java-packages too.
 
 * Another handler without package assignments is *CUSTOMIZATION*. In difference to *CONSOLE*, this handler will not log 
   any messages as long as no Java packages are assigned. The assignment of Java packages has to be done in project 
@@ -434,13 +433,13 @@ of logging in IOM:
 **Centralized Controlling of Log Level of Customization Artifact**
 
 The simplest logging configuration for projects can be realized by assigning all Java packages of the customization artifact 
-to the *CUSTOMIZATION* log-handler. When doing so, the log level of the customization artifact can be controlled at runtime, 
-simply by setting the Helm parameter *log.level.customization*.
+to the *CUSTOMIZATION* log-handler. When doing so, the log level of the customization artifact can be controlled at runtime 
+by setting the Helm parameter *log.level.customization*.
 
 The assignment of the Java packages belonging to the customization artifact is realized by adding additional entries to 
 *project.cluster.properties*.
 
-The following box shows a configuration example. You can apply this settings to your own project. To do so, replace the Java 
+The following box shows a configuration example. You can apply these settings to your own project. To do so, replace the Java 
 package names with the names used in your project.
 
 **project.cluster.properties**
@@ -468,8 +467,8 @@ TRACE | x  | x  | x  | x  | x  | x  |    |    |    |    |    |  
     /subsystem=logging/logger=com.my_company.iom_customization.pkg1: handlers=[CUSTOMIZATION], use-parent-handlers="false", level="ALL"
     /subsystem=logging/logger=com.my_company.iom_customization.pkg2: handlers=[CUSTOMIZATION], use-parent-handlers="false", level="WARN"
 
-> **Attention!** Please be aware, that you *cannot* define different log-levels at runtime for the *CUSTOMIZATION* handler! There is only
-  one variable (*log.level.customization*), that defines the log-level to be used!
+> **Attention!** Please be aware that you *cannot* define different log-levels at runtime for the *CUSTOMIZATION* handler! There is only
+  one variable (*log.level.customization*) that defines the log-level to be used!
 
 > **Wildfly Admin Guide** see also: (https://docs.wildfly.org/26/Admin_Guide.html#Logging)
 
