@@ -3,8 +3,8 @@ This migration guide will outline all steps that have been completed to migrate 
 
 **Important:** The document is not intended to replace the general IOM migration guidelines or release notes. The target audience are users / projects that have used iom-project-archetype to bootstrap their projects and wish to keep that project structure up-to-date with our recommended structure. 
 
-## 2.1.0 to 2.2.0 / Support for Testframework and Partner DevOps
-See PR #10 https://github.com/intershop/iom-project-archetype/pull/10/files
+## 2.1.0 to 2.2.0 / IOM 4.2.1, Support for Testframework and Partner DevOps
+See pull requests in [milestone 2.2.0](https://github.com/intershop/iom-project-archetype/issues?q=milestone%3A2.2.0+)
 
 ### Improvements
 - added support for Testframework:
@@ -19,6 +19,14 @@ See PR #10 https://github.com/intershop/iom-project-archetype/pull/10/files
 - adapted to changes of IOM
   - removed obsolete properties *is.oms.mail.internal.\** from cluster.properties
   - updated platform version to 4.1.3
+- simplified handling of expanded enums, cleanup of Expanded***DefDO classes (removed JPA annotations)
+
+### Dependencies
+- wildfly upgrade to 26.1.2.Final
+
+### Other
+- some example functions from dbmigrate directory have been removed - from now on please refer to the [iom-blueprint-project](https://github.com/intershop/iom-blueprint-project/tree/main/src/sql-config/dbmigrate)
+
 
 ## 2.0.0 to 2.1.0 / IOM 4.0 to 4.1
 See PR #9 https://github.com/intershop/iom-project-archetype/pull/9/files
