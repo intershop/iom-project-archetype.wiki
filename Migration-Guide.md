@@ -3,6 +3,11 @@ This migration guide will outline all steps that have been completed to migrate 
 
 **Important:** The document is not intended to replace the general IOM migration guidelines or release notes. The target audience are users / projects that have used iom-project-archetype to bootstrap their projects and wish to keep that project structure up-to-date with our recommended structure. 
 
+## 2.4.0 to 2.5.0 / IOM 4.7.3
+
+### Improvements
+- the generated project now provides a README file, that gives an overview about tools and information sources, that are related to IOM projects. See PR #21 https://github.com/intershop/iom-project-archetype/pull/21/files
+
 ## 2.3.0 to 2.4.0 / IOM 4.5.0
 
 ### Improvements
