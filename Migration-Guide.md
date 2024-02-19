@@ -9,6 +9,7 @@ This migration guide will outline all steps that have been completed to migrate 
 - The generated project now supports the creation of a site-report (mvn site, mvn site:stage ...)
 - Maven plugins were updated to current versions.
 - POM was restructured to separate plugin-management and configuration from each other.
+- Configuration of assembly-plugin was changed, for better handling of files belonging to custom mail-templates.
 
 ### Dependencies
 - Wildfly upgrade to 30.0.1.Final
