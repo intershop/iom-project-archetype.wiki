@@ -3,6 +3,20 @@ This migration guide will outline all steps that have been completed to migrate 
 
 **Important:** The document is not intended to replace the general IOM migration guidelines or release notes. The target audience are users / projects that have used iom-project-archetype to bootstrap their projects and wish to keep that project structure up-to-date with our recommended structure. 
 
+## 2.5.0 to 2.6.0 / IOM 5.0.0
+
+### Improvements
+- The generated project now supports the creation of a site-report (mvn site, mvn site:stage ...)
+- Maven plugins were updated to current versions.
+- POM was restructured to separate plugin-management and configuration from each other.
+
+### Dependencies
+- Wildfly upgrade to 30.0.1.Final
+- IOM Testframework upgrade to 7.1.0
+
+### Others
+- Included Expanded*TypeDefDO.java files were updated to become as similar as possible to the files provided by [IOM Blueprint Project v.1.6.0](https://github.com/intershop/iom-blueprint-project/releases/tag/1.6.0).
+
 ## 2.4.0 to 2.5.0 / IOM 4.7.3
 
 ### Improvements
