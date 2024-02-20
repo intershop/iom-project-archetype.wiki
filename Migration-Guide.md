@@ -15,8 +15,12 @@ This migration guide will outline all steps that have been completed to migrate 
 - Wildfly upgrade to 30.0.1.Final
 - IOM Testframework upgrade to 7.1.0
 
+See PR #22 https://github.com/intershop/iom-project-archetype/pull/22/files
+
 ### Others
 - Java files were updated to become as similar as possible to the files provided by [IOM Blueprint Project v.1.6.0](https://github.com/intershop/iom-blueprint-project/releases/tag/1.6.0).
+
+See PR #25 https://github.com/intershop/iom-project-archetype/pull/25/files
 
 ## 2.4.0 to 2.5.0 / IOM 4.7.3
 
