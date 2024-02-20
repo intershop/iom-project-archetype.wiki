@@ -16,7 +16,7 @@ This migration guide will outline all steps that have been completed to migrate 
 - IOM Testframework upgrade to 7.1.0
 
 ### Others
-- Included Expanded*TypeDefDO.java files were updated to become as similar as possible to the files provided by [IOM Blueprint Project v.1.6.0](https://github.com/intershop/iom-blueprint-project/releases/tag/1.6.0).
+- Java files were updated to become as similar as possible to the files provided by [IOM Blueprint Project v.1.6.0](https://github.com/intershop/iom-blueprint-project/releases/tag/1.6.0).
 
 ## 2.4.0 to 2.5.0 / IOM 4.7.3
 
