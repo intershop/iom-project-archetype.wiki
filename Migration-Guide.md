@@ -17,7 +17,7 @@ This migration guide will outline all steps that have been completed to migrate 
 
 See PR #22 https://github.com/intershop/iom-project-archetype/pull/22/files
 
-### Others
+### Other
 - Java files were updated to become as similar as possible to the files provided by [IOM Blueprint Project v.1.6.0](https://github.com/intershop/iom-blueprint-project/releases/tag/1.6.0).
 
 See PR #25 https://github.com/intershop/iom-project-archetype/pull/25/files
